@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ee">
+  <meta name="description" content="A calm workspace for focused study sessions, lo-fi music, and small daily tasks.">
+  <title>Lo-Fi Study Web Page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Lo-Fi Study home">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span><strong>Lo-Fi Study</strong><small>Your little focus corner</small></span>
+      </a>
+      <div class="header-actions">
+        <label class="switch-label" for="toggle-tab-reminder">
+          <input id="toggle-tab-reminder" type="checkbox" checked>
+          <span class="switch" aria-hidden="true"></span>
+          <span>Tab Focus Reminder <strong id="reminder-state">On</strong></span>
+        </label>
+        <button class="button button-quiet" id="btn-reset-all" type="button">↺ <span>Reset all</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro hero-banner" aria-labelledby="page-title">
+        <img class="hero-photo" src="imagesandstudd/sunlit-study-cafe.webp" alt="A sunlit café table with a cup of coffee, an open book, and a leafy plant beside large windows">
+        <div class="hero-copy">
+          <p class="eyebrow">A SPACE TO SLOW DOWN</p>
+          <h1 id="page-title">Settle in. Find your flow.</h1>
+          <p>Pick a mood, start the clock, and make a little progress.</p>
+          <p id="global-status" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel playlists-panel" aria-labelledby="playlists-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR BACKGROUND SOUND</p><h2 id="playlists-title">Playlists</h2></div>
+            <span class="panel-note">05 moods</span>
+          </div>
+          <div class="playlist-list" id="playlist-list">
+            <button class="playlist-card is-active" type="button" data-playlist-id="pl-1" aria-pressed="true">
+              <span class="playlist-art art-rain" aria-hidden="true">☂</span>
+              <span class="playlist-copy"><strong>Rainy Night Lo-Fi</strong><small>soft rain · slow thoughts</small></span>
+              <span class="playlist-indicator" aria-hidden="true">♫</span>
+            </button>
+            <button class="playlist-card" type="button" data-playlist-id="pl-2" aria-pressed="false">
+              <span class="playlist-art art-coffee" aria-hidden="true">☕</span>
+              <span class="playlist-copy"><strong>Coffee Shop Beats</strong><small>warm cups · gentle hum</small></span>
+              <span class="playlist-indicator" aria-hidden="true">♫</span>
+            </button>
+            <button class="playlist-card" type="button" data-playlist-id="pl-3" aria-pressed="false">
+              <span class="playlist-art art-cozy" aria-hidden="true">✦</span>
+              <span class="playlist-copy"><strong>Cozy Synth Study</strong><small>soft light · quiet pages</small></span>
+              <span class="playlist-indicator" aria-hidden="true">♫</span>
+            </button>
+            <button class="playlist-card" type="button" data-playlist-id="pl-4" aria-pressed="false">
+              <span class="playlist-art art-night" aria-hidden="true">☾</span>
+              <span class="playlist-copy"><strong>Late Night Chill</strong><small>city lights · deep focus</small></span>
+              <span class="playlist-indicator" aria-hidden="true">♫</span>
+            </button>
+            <button class="playlist-card" type="button" data-playlist-id="pl-5" aria-pressed="false">
+              <span class="playlist-art art-piano" aria-hidden="true">♫</span>
+              <span class="playlist-copy"><strong>Soft Piano &amp; Rain</strong><small>gentle keys · open mind</small></span>
+              <span class="playlist-indicator" aria-hidden="true">♫</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel timer-panel" aria-labelledby="timer-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">ONE THING AT A TIME</p><h2 id="timer-title">Focus timer</h2></div>
+            <span class="panel-note">take it easy</span>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Timer mode">
+            <button class="mode-button is-selected" id="btn-study-mode" type="button" aria-pressed="true">Study</button>
+            <button class="mode-button" id="btn-break-mode" type="button" aria-pressed="false">Break</button>
+          </div>
+          <div class="timer-ring" aria-label="Study timer">
+            <svg class="timer-progress" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="timer-track" cx="110" cy="110" r="96"></circle>
+              <circle class="timer-value" id="timer-progress-circle" cx="110" cy="110" r="96"></circle>
+            </svg>
+            <div class="timer-face">
+              <strong id="timer-display">25:00</strong>
+              <span id="timer-caption">Time to focus</span>
+            </div>
+          </div>
+          <div class="duration-fields">
+            <div class="duration-field">
+              <label for="input-study">Study</label>
+              <input id="input-study" type="number" min="1" max="180" step="1" value="25" inputmode="numeric">
+              <span>min</span>
+            </div>
+            <div class="duration-field">
+              <label for="input-break">Break</label>
+              <input id="input-break" type="number" min="1" max="180" step="1" value="5" inputmode="numeric">
+              <span>min</span>
+            </div>
+          </div>
+          <p class="field-error" id="duration-error" role="alert"></p>
+          <div class="timer-actions">
+            <button class="button button-primary" id="btn-timer-toggle" type="button">▶ <span>Start</span></button>
+            <button class="button button-quiet" id="btn-timer-reset" type="button">↺ <span>Reset</span></button>
+          </div>
+          <p class="inline-feedback" id="timer-status" role="status" aria-live="polite">Ready when you are.</p>
+        </section>
+
+        <section class="panel todo-panel" aria-labelledby="todo-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">SMALL STEPS COUNT</p><h2 id="todo-title">To-do</h2></div>
+            <span class="panel-note">your session list</span>
+          </div>
+          <form class="todo-form" id="todo-form">
+            <label class="visually-hidden" for="todo-input">Add a task</label>
+            <input id="todo-input" name="task" type="text" maxlength="100" placeholder="What needs doing?" autocomplete="off">
+            <button class="button button-primary add-button" type="submit">＋ <span>Add</span></button>
+          </form>
+          <p class="field-error" id="todo-error" role="alert"></p>
+          <div class="todo-summary">
+            <span id="task-count">0 remaining · 0 total</span>
+            <button class="text-button" id="btn-clear-tasks" type="button">Clear tasks</button>
+          </div>
+          <ul class="task-list" id="todo-list">
+            <li class="empty-state" id="empty-task-state">
+              <span class="empty-icon" aria-hidden="true">✎</span>
+              <strong>A clear mind starts with a little list.</strong>
+              <span>Add your first task above.</span>
+            </li>
+          </ul>
+          <p class="inline-feedback" id="todo-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+
+    <section class="player-bar" aria-label="Music player">
+      <div class="now-playing">
+        <span class="player-art art-rain" id="player-art" aria-hidden="true">☂</span>
+        <span class="track-copy"><small>NOW PLAYING</small><strong id="player-title">Rainy Night Lo-Fi</strong><span id="player-status" role="status" aria-live="polite">Choose Music On to begin</span></span>
+      </div>
+      <div class="player-controls">
+        <button class="icon-button" id="btn-previous" type="button" aria-label="Previous playlist">|◀</button>
+        <button class="play-button" id="btn-play-pause" type="button" aria-label="Play music">▶</button>
+        <button class="icon-button" id="btn-next" type="button" aria-label="Next playlist">▶|</button>
+      </div>
+      <div class="volume-controls">
+        <button class="icon-button" id="btn-mute" type="button" aria-label="Mute audio">◖))</button>
+        <label class="visually-hidden" for="volume-slider">Music volume</label>
+        <input id="volume-slider" type="range" min="0" max="100" value="70">
+      </div>
+    </section>
+  </div>
+
+  <div class="welcome-back" id="welcome-back" role="status" aria-live="polite" hidden>
+    Welcome back! Music paused while you were away — click Play to resume.
+    <button type="button" id="dismiss-welcome-back" aria-label="Dismiss message">×</button>
+  </div>
+
+  <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-description" hidden>
+    <div class="welcome-card">
+      <span class="brand-mark welcome-mark" aria-hidden="true">♫</span>
+      <p class="eyebrow">MAKE YOURSELF AT HOME</p>
+      <h2 id="welcome-title">A little music, a little focus.</h2>
+      <p id="welcome-description">Would you like some lo-fi in the background while you work?</p>
+      <div class="welcome-actions">
+        <button class="button button-primary" id="btn-music-on" type="button">Music on</button>
+        <button class="button button-quiet" id="btn-start-muted" type="button">Start muted</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="youtube-player" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
